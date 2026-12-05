@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Coordinadora Interfederal de Salud (CIS) - Institución sin fines de lucro fundada en el año 2000, dedicada a la promoción y prevención de la seguridad y salud en el trabajo en el Perú.">
+    <title>CIS | Coordinadora Interfederal de Salud — Desde 2000</title>
+
+    <!-- Fuente Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. SISTEMA DE DISEÑO Y PALETA CORPORATIVA (CIS - DESDE 2000)
+           ========================================================================== */
+        :root {
+            --cis-primary: #246337;        /* Verde bosque oficial */
+            --cis-dark: #164224;           /* Verde oscuro institucional */
+            --cis-light: #eef6f0;          /* Tinte salvia suave */
+            --cis-accent: #34884d;         /* Verde acento */
+            --cis-mint: #d1fae5;           /* Verde menta claro para contraste */
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --bg-white: #ffffff;
+            --bg-slate: #f8fafc;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 44px rgba(22, 66, 36, 0.18);
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           2. RESET Y BASE TIPOGRÁFICA
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-body);
+            background-color: var(--bg-white);
+            line-height: 1.65;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 5.5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 3.75rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cis-primary);
+            margin-bottom: 0.65rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-top: 0.85rem;
+        }
+
+        /* ==========================================================================
+           3. BARRA SUPERIOR Y CABECERA STICKY
+           ========================================================================== */
+        .top-bar {
+            background-color: var(--cis-dark);
+            color: var(--cis-mint);
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 0.55rem 1rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 82px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .brand-logo-wrap {
+            width: 56px;
+            height: 56px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .brand-logo-wrap img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-info strong {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--cis-primary);
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-info span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 4px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.65rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+            padding: 0.4rem 0;
+        }
+
+        .nav-menu a:hover {
+            color: var(--cis-primary);
+        }
+
+        .nav-cta {
+            background-color: var(--cis-primary);
+            color: var(--bg-white) !important;
+            padding: 0.7rem 1.35rem !important;
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-cta:hover {
+            background-color: var(--cis-dark);
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-light);
+            border-radius: 10px;
+            padding: 0.55rem 0.75rem;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hamburger:hover {
+            background-color: var(--cis-light);
+            color: var(--cis-primary);
+        }
+
+        /* ==========================================================================
+           4. PORTADA INSTITUCIONAL (HERO)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, var(--cis-dark) 0%, var(--cis-primary) 65%, var(--cis-accent) 100%);
+            color: var(--bg-white);
+            padding: 5.5rem 0;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.3fr 0.85fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(4px);
+            padding: 0.45rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--cis-mint);
+            margin-bottom: 1.35rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+            font-weight: 900;
+            line-height: 1.12;
+            letter-spacing: -0.025em;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            color: #ecfdf5;
+            max-width: 610px;
+            line-height: 1.7;
+            margin-bottom: 2.2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1.85rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-white {
+            background-color: var(--bg-white);
+            color: var(--cis-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-white:hover {
+            background-color: var(--cis-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background-color: rgba(22, 66, 36, 0.55);
+            color: var(--bg-white);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--cis-dark);
+            border-color: var(--bg-white);
+        }
+
+        .hero-card {
+            background-color: var(--bg-white);
+            padding: 2.25rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            max-width: 350px;
+            margin: 0 auto;
+            text-align: center;
+            border: 4px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-card img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            margin: 0 auto;
+        }
+
+        .hero-card-footer {
+            margin-top: 1.25rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .hero-card-footer strong {
+            display: block;
+            color: var(--cis-primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-card-footer span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           5. SECCIÓN 1: QUIÉNES SOMOS
+           ========================================================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: clamp(1.9rem, 3.2vw, 2.45rem);
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-content p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+            color: var(--text-body);
+        }
+
+        .about-content strong {
+            color: var(--cis-primary);
+            font-weight: 700;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.75rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .stat-box strong {
+            display: block;
+            font-size: 1.65rem;
+            font-weight: 900;
+            color: var(--cis-primary);
+            line-height: 1.1;
+        }
+
+        .stat-box span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .about-media {
+            position: relative;
+        }
+
+        .about-img-wrap {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-light);
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 410px;
+            object-fit: cover;
+        }
+
+        .law-badge {
+            background-color: var(--cis-primary);
+            color: var(--bg-white);
+            padding: 1.45rem 1.75rem;
+            border-radius: var(--radius-md);
+            max-width: 370px;
+            margin: -3.75rem 0 0 1.5rem;
+            position: relative;
+            z-index: 3;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .law-badge-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .law-badge strong {
+            display: block;
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        .law-badge p {
+            font-size: 0.84rem;
+            color: var(--cis-mint);
+            margin-top: 0.35rem;
+        }
+
+        /* ==========================================================================
+           6. SECCIÓN 2: ÁREAS DE ACCIÓN INSTITUCIONAL
+           ========================================================================== */
+        .bg-slate {
+            background-color: var(--bg-slate);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .action-card {
+            background-color: var(--bg-white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--cis-primary);
+        }
+
+        .action-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background-color: var(--cis-light);
+            color: var(--cis-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.35rem;
+        }
+
+        .action-card h3 {
+            font-size: 1.22rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .action-card p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        /* ==========================================================================
+           7. SECCIÓN 3: MISIÓN Y VISIÓN
+           ========================================================================== */
+        .bg-sage {
+            background-color: var(--cis-light);
+        }
+
+        .mv-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.25rem;
+        }
+
+        .mv-card {
+            background-color: var(--bg-white);
+            padding: 2.75rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border-top: 5px solid var(--cis-primary);
+        }
+
+        .mv-card.vision {
+            border-top-color: var(--cis-accent);
+        }
+
+        .mv-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--cis-light);
+            color: var(--cis-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .mv-card h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .mv-card p {
+            font-size: 1rem;
+            color: var(--text-body);
+            line-height: 1.75;
+        }
+
+        /* ==========================================================================
+           8. SECCIÓN 4: PILARES Y VALORES INSTITUCIONALES
+           ========================================================================== */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.65rem;
+        }
+
+        .pillar-card {
+            background-color: var(--bg-slate);
+            border: 1px solid var(--border-light);
+            padding: 2.1rem;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            background-color: var(--bg-white);
+            border-color: var(--cis-primary);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .pillar-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background-color: var(--cis-primary);
+            color: var(--bg-white);
+            font-weight: 800;
+            font-size: 1rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .pillar-card p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+        }
+
+        .values-panel {
+            margin-top: 3.75rem;
+            background-color: var(--cis-light);
+            border: 1px solid rgba(36, 99, 55, 0.14);
+            padding: 2.75rem 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .values-panel h3 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0.35rem 0 1.65rem;
+        }
+
+        .values-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.85rem;
+        }
+
+        .value-pill {
+            background-color: var(--bg-white);
+            color: var(--cis-dark);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 0.7rem 1.4rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(36, 99, 55, 0.12);
+        }
+
+        /* ==========================================================================
+           9. SECCIÓN 5: BANNER LEMA Y MENSAJE INSTITUCIONAL
+           ========================================================================== */
+        .quote-section {
+            background: linear-gradient(135deg, var(--cis-dark) 0%, #10331b 100%);
+            color: var(--bg-white);
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .quote-section h2 {
+            color: #6ee7b7;
+            font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+            font-weight: 900;
+            margin: 0.75rem 0 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .quote-section blockquote {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: clamp(1.08rem, 2vw, 1.28rem);
+            line-height: 1.8;
+            color: #f0fdf4;
+            font-weight: 400;
+        }
+
+        .quote-author {
+            margin-top: 1.75rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cis-mint);
+        }
+
+        /* ==========================================================================
+           10. SECCIÓN 6: GALERÍA DE TRAYECTORIA (6 FOTOGRAFÍAS)
+           ========================================================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        .gallery-card {
+            background-color: var(--bg-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--cis-primary);
+        }
+
+        .gallery-img-box {
+            position: relative;
+            height: 245px;
+            overflow: hidden;
+            background-color: var(--cis-light);
+        }
+
+        .gallery-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .gallery-card:hover .gallery-img-box img {
+            transform: scale(1.06);
+        }
+
+        .zoom-pill {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(22, 66, 36, 0.85);
+            backdrop-filter: blur(4px);
+            color: var(--bg-white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        .gallery-body {
+            padding: 1.4rem 1.6rem;
+            flex: 1;
+        }
+
+        .gallery-body h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .gallery-body p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* ==========================================================================
+           11. SECCIÓN 7: CENTRO DE CONTACTO INSTITUCIONAL (SEGURO)
+           ========================================================================== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 3.75rem;
+            align-items: start;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.35rem;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.1rem;
+            padding: 1.15rem;
+            border-radius: var(--radius-md);
+            background-color: var(--bg-slate);
+            border: 1px solid var(--border-light);
+        }
+
+        .contact-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background-color: var(--cis-light);
+            color: var(--cis-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-row strong {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-row p, .contact-row a {
+            font-size: 0.94rem;
+            color: var(--text-body);
+            line-height: 1.5;
+        }
+
+        .contact-row a:hover {
+            color: var(--cis-primary);
+            text-decoration: underline;
+        }
+
+        .contact-form-box {
+            background-color: var(--bg-slate);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .contact-form-box h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-form-box > p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.65rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.45rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.88rem 1.05rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--cis-primary);
+            box-shadow: 0 0 0 3px rgba(36, 99, 55, 0.14);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--cis-primary);
+            color: var(--bg-white);
+            padding: 1rem;
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--cis-dark);
+            transform: translateY(-1px);
+        }
+
+        .form-alert {
+            display: none;
+            margin-top: 1.25rem;
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            background-color: var(--cis-light);
+            border: 1px solid rgba(36, 99, 55, 0.25);
+            color: var(--cis-dark);
+            font-size: 0.9rem;
+        }
+
+        .form-alert.show {
+            display: block;
+        }
+
+        /* ==========================================================================
+           12. FOOTER INSTITUCIONAL Y MODAL LIGHTBOX
+           ========================================================================== */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 3.5rem 0 2rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand img {
+            height: 46px;
+            width: 46px;
+            object-fit: contain;
+            background: var(--bg-white);
+            padding: 4px;
+            border-radius: 10px;
+        }
+
+        .footer-brand strong {
+            display: block;
+            color: var(--bg-white);
+            font-size: 1.05rem;
+        }
+
+        .footer-brand span {
+            display: block;
+            font-size: 0.78rem;
+            color: #6ee7b7;
+            font-weight: 600;
+        }
+
+        footer h4 {
+            color: var(--bg-white);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+
+        footer ul {
+            list-style: none;
+            space-y: 0.5rem;
+        }
+
+        footer li {
+            margin-bottom: 0.55rem;
+            font-size: 0.88rem;
+        }
+
+        footer a:hover {
+            color: var(--bg-white);
+        }
+
+        .footer-bottom {
+            padding-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.82rem;
+            color: #64748b;
+        }
+
+        /* Modal Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-dialog {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            max-width: 920px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .lightbox-media {
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-media img {
+            width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .lightbox-bar {
+            padding: 1.15rem 1.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            background: var(--bg-white);
+        }
+
+        .lightbox-bar p {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           13. ADAPTACIÓN RESPONSIVA (TABLETS Y MÓVILES)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 82px;
+                left: 0;
+                right: 0;
+                background: var(--bg-white);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1.5rem;
+                gap: 0.75rem;
+                border-bottom: 1px solid var(--border-light);
+                box-shadow: var(--shadow-md);
+            }
+            .nav-menu.open {
+                display: flex;
+            }
+            .nav-menu a {
+                padding: 0.65rem 0.85rem;
+                border-radius: 8px;
+            }
+            .nav-cta {
+                text-align: center;
+            }
+            .hamburger {
+                display: block;
+            }
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .about-grid, .mv-grid, .contact-grid, .footer-top {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                text-align: center;
+                padding: 4rem 0;
+            }
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .law-badge {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior -->
+    <div class="top-bar">
+        Institución Sin Fines de Lucro • Promoción y prevención de la seguridad y salud en el trabajo desde el año 2000
+    </div>
+
+    <!-- Cabecera Sticky -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#inicio" class="brand">
+                <div class="brand-logo-wrap">
+                    <img src="LOGO DE LA CIS.jfif" alt="Logo Oficial CIS"
+                         onerror="this.onerror=null; this.src='https://placehold.co/120x120/246337/ffffff?text=CIS';">
+                </div>
+                <div class="brand-info">
+                    <strong>CIS</strong>
+                    <span>Coordinadora Interfederal de Salud</span>
+                </div>
+            </a>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación">☰</button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#quienes-somos">Quiénes Somos</a></li>
+                <li><a href="#areas-accion">Áreas de Acción</a></li>
+                <li><a href="#mision-vision">Misión y Visión</a></li>
+                <li><a href="#pilares">Pilares y Valores</a></li>
+                <li><a href="#trayectoria">Trayectoria</a></li>
+                <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Portada / Hero Section -->
+    <section id="inicio" class="hero">
+        <img src="PARA LA CIS 06.jpeg" alt="Foro Regional CIS" class="hero-bg" onerror="this.style.display='none';">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-badge">Desde 2000 • Seguridad y Salud en el Trabajo</span>
+                <h1>«Prevenir es proteger la vida»</h1>
+                <p class="hero-subtitle">
+                    La seguridad y salud en el trabajo es responsabilidad de todos y todas. Más de dos décadas promoviendo una cultura preventiva para proteger la vida y dignidad de las personas trabajadoras.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#quienes-somos" class="btn btn-white">Conocer la Institución</a>
+                    <a href="#contacto" class="btn btn-ghost">Solicitar Capacitación</a>
+                </div>
+            </div>
+
+            <div>
+                <div class="hero-card">
+                    <img src="LOGO DE LA CIS.jfif" alt="Emblema Oficial Coordinadora Interfederal de Salud"
+                         onerror="this.onerror=null; this.src='https://placehold.co/320x320/246337/ffffff?text=CIS+2000';">
+                    <div class="hero-card-footer">
+                        <strong>Coordinadora Interfederal de Salud</strong>
+                        <span>Fundada en el año 2000 • Perú</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 1: ¿Quiénes Somos? -->
+    <section id="quienes-somos" class="section">
+        <div class="container about-grid">
+            <div class="about-content">
+                <span class="section-tag">01. Identidad Institucional</span>
+                <h2>¿Quiénes Somos?</h2>
+                <p>
+                    Fundada en el <strong>año 2000</strong>, somos una <strong>institución sin fines de lucro</strong>, comprometida con la promoción, prevención y protección de la seguridad y salud de los trabajadores y trabajadoras.
+                </p>
+                <p>
+                    Nuestra labor está orientada a fomentar una cultura de prevención de riesgos laborales, mediante la orientación, sensibilización, capacitación y promoción de ambientes de trabajo seguros y saludables.
+                </p>
+                <p>
+                    Trabajamos por la defensa del derecho a la vida, la salud, la dignidad y la integridad de todas las personas trabajadoras, impulsando la participación y el compromiso de la sociedad en la construcción de una cultura preventiva.
+                </p>
+
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <strong>Desde 2000</strong>
+                        <span>Trayectoria institucional en SST</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>Alcance Nacional</strong>
+                        <span>Foros, seminarios y talleres</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-media">
+                <div class="about-img-wrap">
+                    <img src="PARA LA CIS 01.jpeg" alt="Jornada de Capacitación Ley N° 29783"
+                         onerror="this.onerror=null; this.src='https://placehold.co/800x520/eef6f0/246337?text=Ley+29783+SST';">
+                </div>
+                <div class="law-badge">
+                    <span class="law-badge-tag">Marco Normativo</span>
+                    <strong>Ley N° 29783 — Todos juntos por la Seguridad y Salud</strong>
+                    <p>Difusión técnica, sensibilización y fortalecimiento de capacidades en centros laborales y regiones.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Áreas de Acción Institucional -->
+    <section id="areas-accion" class="section bg-slate">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02. Qué Hacemos</span>
+                <h2 class="section-title">Áreas de Acción Institucional</h2>
+                <p class="section-subtitle">
+                    Intervención técnica, formativa y de diálogo social para garantizar entornos laborales dignos y seguros.
+                </p>
+            </div>
+
+            <div class="actions-grid">
+                <!-- Área 1 -->
+                <article class="action-card">
+                    <div class="action-icon">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3>1. Foros Regionales y Nacionales</h3>
+                    <p>
+                        Articulación y espacios de diálogo descentralizado con gobiernos regionales, organizaciones sindicales, instituciones públicas y trabajadores para impulsar políticas de prevención laboral.
+                    </p>
+                </article>
+
+                <!-- Área 2 -->
+                <article class="action-card">
+                    <div class="action-icon">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3>2. Capacitación en Normativa SST (Ley N° 29783)</h3>
+                    <p>
+                        Talleres participativos, seminarios y jornadas de sensibilización sobre derechos, deberes, identificación de peligros, evaluación de riesgos y funcionamiento de comités de seguridad.
+                    </p>
+                </article>
+
+                <!-- Área 3 -->
+                <article class="action-card">
+                    <div class="action-icon">
+                        <svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3>3. Asesoría en Sistemas de Gestión de SST</h3>
+                    <p>
+                        Orientación técnica para la formulación, implementación y mejora continua de sistemas de gestión preventiva orientados a reducir accidentes de trabajo y enfermedades ocupacionales.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Misión y Visión -->
+    <section id="mision-vision" class="section bg-sage">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03. Horizonte Estratégico</span>
+                <h2 class="section-title">Nuestra Misión y Visión</h2>
+            </div>
+
+            <div class="mv-grid">
+                <!-- Misión -->
+                <article class="mv-card">
+                    <div class="mv-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Nuestra Misión</h3>
+                    <p>
+                        Promover, fomentar y fortalecer una cultura de prevención en seguridad y salud en el trabajo, mediante la capacitación, orientación, sensibilización y asesoramiento a trabajadores y trabajadoras, contribuyendo a prevenir accidentes laborales y enfermedades ocupacionales, así como a proteger la vida, la salud y la integridad de todas las personas trabajadoras.
+                    </p>
+                </article>
+
+                <!-- Visión -->
+                <article class="mv-card vision">
+                    <div class="mv-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                    </div>
+                    <h3>Nuestra Visión</h3>
+                    <p>
+                        Ser una institución referente y reconocida en la promoción de la seguridad y salud en el trabajo, comprometida con construir ambientes laborales seguros y saludables, donde la prevención sea una responsabilidad compartida y se garantice el respeto por la vida, la dignidad y el bienestar de los trabajadores y trabajadoras.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Pilares y Valores Institucionales -->
+    <section id="pilares" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">04. Fundamentos</span>
+                <h2 class="section-title">Nuestros Pilares Institucionales</h2>
+                <p class="section-subtitle">
+                    Cinco ejes rectores que guían nuestro compromiso permanente con la seguridad y salud laboral.
+                </p>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-num">1</div>
+                    <h3>Prevención</h3>
+                    <p>Anticiparnos a los riesgos laborales para evitar accidentes de trabajo y enfermedades ocupacionales.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">2</div>
+                    <h3>Educación y capacitación</h3>
+                    <p>Fortalecer los conocimientos y capacidades de los trabajadores y trabajadoras en seguridad y salud laboral.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">3</div>
+                    <h3>Protección de la vida y la salud</h3>
+                    <p>Promover el bienestar físico y mental, protegiendo la integridad de todas las personas trabajadoras.</p>
+                </div>
+
+                <div class="pillar-card">
+                    <div class="pillar-num">4</div>
+                    <h3>Compromiso y responsabilidad</h3>
+                    <p>Impulsar el cumplimiento de las normas de seguridad y salud en el trabajo.</p>
+                </div>
+
+                <div class="pillar-card" style="grid-column: span 1;">
+                    <div class="pillar-num">5</div>
+                    <h3>Participación e inclusión</h3>
+                    <p>Fomentar la participación de trabajadores y trabajadoras en la construcción de lugares de trabajo seguros, saludables e inclusivos.</p>
+                </div>
+            </div>
+
+            <!-- Valores Institucionales -->
+            <div class="values-panel">
+                <span class="section-tag">05. Principios Éticos</span>
+                <h3>Nuestros Valores Institucionales</h3>
+                <div class="values-pills">
+                    <span class="value-pill">Solidaridad</span>
+                    <span class="value-pill">Compromiso</span>
+                    <span class="value-pill">Transparencia</span>
+                    <span class="value-pill">Igualdad</span>
+                    <span class="value-pill">Responsabilidad social</span>
+                    <span class="value-pill">Respeto por la vida</span>
+                    <span class="value-pill">Justicia y equidad</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Banner Mensaje Institucional -->
+    <section class="quote-section">
+        <div class="container">
+            <span class="hero-badge">Lema y Mensaje Institucional</span>
+            <h2>«Prevenir es proteger la vida»</h2>
+            <blockquote>
+                “Creemos que ningún trabajador o trabajadora debe poner en riesgo su vida o su salud para ganarse el sustento de cada día. Por ello, promovemos la prevención, la educación y la protección de los derechos de todas las personas trabajadoras, porque trabajar con seguridad y salud es un derecho, no un privilegio.”
+            </blockquote>
+            <p class="quote-author">— Coordinadora Interfederal de Salud (CIS) • Desde el año 2000</p>
+        </div>
+    </section>
+
+    <!-- Sección 6: Galería de Trayectoria (Foros, Seminarios y Capacitaciones) -->
+    <section id="trayectoria" class="section bg-slate">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">06. Evidencia Institucional</span>
+                <h2 class="section-title">Foros, Seminarios y Capacitaciones</h2>
+                <p class="section-subtitle">
+                    Registro gráfico de nuestra labor formativa y descentralizada en el Perú. Haz clic en cualquier fotografía para ampliarla.
+                </p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Imagen 1 -->
+                <article class="gallery-card" onclick="openLightbox('PARA LA CIS 06.jpeg', 'Foro Regional en Ucayali: Ley de Seguridad y Salud en el Trabajo y su Aplicación en los Gobiernos Regionales')">
+                    <div class="gallery-img-box">
+                        <img src="PARA LA CIS 06.jpeg" alt="Foro Regional en Ucayali"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/246337/ffffff?text=Foro+Regional+Ucayali';">
+                        <span class="zoom-pill">Ampliar</span>
+                    </div>
+                    <div class="gallery-body">
+                        <h3>Foro Regional en Ucayali</h3>
+                        <p>Ley de Seguridad y Salud en el Trabajo y su aplicación en los Gobiernos Regionales.</p>
+                    </div>
+                </article>
+
+                <!-- Imagen 2 -->
+                <article class="gallery-card" onclick="openLightbox('PARA LA CIS 02.jpeg', 'Seminario Nacional: Formulación e Implementación de Sistemas de Gestión de SST')">
+                    <div class="gallery-img-box">
+                        <img src="PARA LA CIS 02.jpeg" alt="Seminario Nacional de Gestión SST"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/246337/ffffff?text=Seminario+Nacional+SST';">
+                        <span class="zoom-pill">Ampliar</span>
+                    </div>
+                    <div class="gallery-body">
+                        <h3>Seminario Nacional de Gestión SST</h3>
+                        <p>Formulación e implementación de Sistemas de Gestión de Seguridad y Salud en el Trabajo.</p>
+                    </div>
+                </article>
+
+                <!-- Imagen 3 -->
+                <article class="gallery-card" onclick="openLightbox('PARA LA CIS 03.jpeg', 'Talleres Grupales Participativos: Mesas de trabajo y análisis preventivo')">
+                    <div class="gallery-img-box">
+                        <img src="PARA LA CIS 03.jpeg" alt="Talleres Grupales Participativos"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/246337/ffffff?text=Talleres+Participativos';">
+                        <span class="zoom-pill">Ampliar</span>
+                    </div>
+                    <div class="gallery-body">
+                        <h3>Talleres Grupales Participativos</h3>
+                        <p>Mesas de trabajo colaborativo para la identificación de riesgos y soluciones preventivas.</p>
+                    </div>
+                </article>
+
+                <!-- Imagen 4 -->
+                <article class="gallery-card" onclick="openLightbox('PARA LA CIS 01.jpeg', 'Todos Juntos por la Seguridad y Salud en el Trabajo — Ley N° 29783')">
+                    <div class="gallery-img-box">
+                        <img src="PARA LA CIS 01.jpeg" alt="Capacitación Ley N° 29783"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/246337/ffffff?text=Ley+29783+SST';">
+                        <span class="zoom-pill">Ampliar</span>
+                    </div>
+                    <div class="gallery-body">
+                        <h3>Todos Juntos por la SST (Ley N° 29783)</h3>
+                        <p>Jornadas formativas sobre deberes, derechos y comités de seguridad y salud laboral.</p>
+                    </div>
+                </article>
+
+                <!-- Imagen 5 -->
+                <article class="gallery-card" onclick="openLightbox('PARA LA CIS 05.jpeg', 'Conferencias Descentralizadas: Orientación directa a dirigentes y trabajadores')">
+                    <div class="gallery-img-box">
+                        <img src="PARA LA CIS 05.jpeg" alt="Conferencias Descentralizadas"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/246337/ffffff?text=Conferencias+Descentralizadas';">
+                        <span class="zoom-pill">Ampliar</span>
+                    </div>
+                    <div class="gallery-body">
+                        <h3>Conferencias Descentralizadas</h3>
+                        <p>Encuentros institucionales para fortalecer la cultura de prevención en diversas regiones.</p>
+                    </div>
+                </article>
+
+                <!-- Imagen 6 -->
+                <article class="gallery-card" onclick="openLightbox('PARA LA CIS 04.jpeg', 'Promoción de Cultura Preventiva: Difusión del objeto de la ley en el país')">
+                    <div class="gallery-img-box">
+                        <img src="PARA LA CIS 04.jpeg" alt="Promoción de Cultura Preventiva"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/246337/ffffff?text=Cultura+Preventiva';">
+                        <span class="zoom-pill">Ampliar</span>
+                    </div>
+                    <div class="gallery-body">
+                        <h3>Promoción de Cultura Preventiva</h3>
+                        <p>Exposiciones técnicas sobre prevención de riesgos laborales y diálogo social en el país.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 7: Centro de Contacto Institucional -->
+    <section id="contacto" class="section">
+        <div class="container contact-grid">
+            <!-- Datos Institucionales Oficiales -->
+            <div>
+                <span class="section-tag">07. Canales Oficiales</span>
+                <h2 class="section-title">Centro de Contacto Institucional</h2>
+                <p style="margin-top: 1rem; color: var(--text-body);">
+                    Para solicitudes de capacitación, convenios institucionales, cooperación técnica o asesoramiento en seguridad y salud en el trabajo, comuníquese a través de nuestros canales oficiales.
+                </p>
+
+                <div class="contact-details">
+                    <!-- Dirección -->
+                    <div class="contact-row">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Dirección Institucional</strong>
+                            <p>Calle Cervantes N° 158, Interior 2, Lima 1 — Perú</p>
+                        </div>
+                    </div>
+
+                    <!-- Teléfono Fijo -->
+                    <div class="contact-row">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Teléfono Fijo</strong>
+                            <a href="tel:+5114335778">(01) 433-5778</a>
+                        </div>
+                    </div>
+
+                    <!-- Correo Electrónico -->
+                    <div class="contact-row">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Correo Electrónico Oficial</strong>
+                            <a href="mailto:cis@terra.com.pe">cis@terra.com.pe</a>
+                        </div>
+                    </div>
+
+                    <!-- Horario de Atención -->
+                    <div class="contact-row">
+                        <div class="contact-icon">
+                            <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <strong>Horario de Atención</strong>
+                            <p>Lunes a Viernes: 9:00 a.m. – 1:00 p.m. y 2:00 p.m. – 5:00 p.m.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulario Directo al Correo Institucional -->
+            <div class="contact-form-box">
+                <h3>Envíanos un Mensaje</h3>
+                <p>Complete el formulario para redactar su consulta directamente hacia nuestro correo institucional (<strong>cis@terra.com.pe</strong>).</p>
+
+                <form id="cisContactForm">
+                    <div class="form-group">
+                        <label for="senderName">Nombre completo o Institución *</label>
+                        <input type="text" id="senderName" class="form-input" required placeholder="Ej. Sindicato / Organización / Nombre completo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="senderEmail">Correo electrónico de contacto *</label>
+                        <input type="email" id="senderEmail" class="form-input" required placeholder="su.correo@ejemplo.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inquirySubject">Asunto / Tipo de consulta *</label>
+                        <select id="inquirySubject" class="form-input">
+                            <option value="Solicitud de Capacitación en SST">Solicitud de Capacitación en SST</option>
+                            <option value="Asesoramiento sobre Ley N° 29783">Asesoramiento sobre Ley N° 29783</option>
+                            <option value="Alianza Institucional / Cooperación">Alianza Institucional / Cooperación</option>
+                            <option value="Foro Regional o Seminario">Foro Regional o Seminario</option>
+                            <option value="Consulta General">Consulta General</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inquiryMessage">Mensaje *</label>
+                        <textarea id="inquiryMessage" rows="4" class="form-input" required placeholder="Detalle brevemente su solicitud o consulta..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">
+                        Enviar Consulta por Correo
+                    </button>
+
+                    <div class="form-alert" id="formAlert">
+                        <strong>¡Listo! Se ha preparado su correo hacia cis@terra.com.pe.</strong>
+                        <p style="margin-top: 0.35rem; font-size: 0.84rem;">
+                            Si su gestor de correo no se abrió automáticamente, puede escribirnos directamente a <strong>cis@terra.com.pe</strong> o llamarnos al <strong>(01) 433-5778</strong>.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de Página Institucional -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-brand">
+                        <img src="LOGO DE LA CIS.jfif" alt="Logo CIS"
+                             onerror="this.onerror=null; this.src='https://placehold.co/90x90/246337/ffffff?text=CIS';">
+                        <div>
+                            <strong>Coordinadora Interfederal de Salud (CIS)</strong>
+                            <span>Institución Sin Fines de Lucro • Fundada en el año 2000</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 0.86rem; line-height: 1.65; max-width: 380px;">
+                        Promoción y prevención de la seguridad y salud en el trabajo. «Prevenir es proteger la vida».
+                    </p>
+                </div>
+
+                <div>
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#quienes-somos">¿Quiénes Somos?</a></li>
+                        <li><a href="#areas-accion">Áreas de Acción</a></li>
+                        <li><a href="#mision-vision">Misión y Visión</a></li>
+                        <li><a href="#pilares">Pilares y Valores</a></li>
+                        <li><a href="#trayectoria">Trayectoria</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4>Contacto Oficial</h4>
+                    <ul>
+                        <li>📍 Calle Cervantes N° 158, Int. 2, Lima 1</li>
+                        <li>📞 <a href="tel:+5114335778">(01) 433-5778</a></li>
+                        <li>✉️ <a href="mailto:cis@terra.com.pe">cis@terra.com.pe</a></li>
+                        <li>🕒 Lun - Vie: 9:00 a.m. - 1:00 p.m. / 2:00 p.m. - 5:00 p.m.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Coordinadora Interfederal de Salud (CIS). Todos los derechos reservados.</p>
+                <p>Perú • Seguridad y Salud en el Trabajo</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Visor de Fotografías (Lightbox) -->
+    <div class="lightbox" id="lightboxModal" onclick="closeLightbox()">
+        <div class="lightbox-dialog" onclick="event.stopPropagation()">
+            <div class="lightbox-media">
+                <img id="lightboxImg" src="" alt="Vista ampliada de actividad CIS">
+            </div>
+            <div class="lightbox-bar">
+                <p id="lightboxCaption"></p>
+                <button class="btn" style="background: var(--cis-primary); color: #fff; padding: 0.55rem 1.35rem;" onclick="closeLightbox()">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript Nativa -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Menú móvil responsive
+            const hamburgerBtn = document.getElementById('hamburgerBtn');
+            const navMenu = document.getElementById('navMenu');
+
+            if (hamburgerBtn && navMenu) {
+                hamburgerBtn.addEventListener('click', () => {
+                    navMenu.classList.toggle('open');
+                });
+
+                navMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('open');
+                    });
+                });
+            }
+
+            // 2. Envío seguro del formulario hacia cis@terra.com.pe
+            const contactForm = document.getElementById('cisContactForm');
+            const formAlert = document.getElementById('formAlert');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    try {
+                        const name = document.getElementById('senderName').value.trim();
+                        const email = document.getElementById('senderEmail').value.trim();
+                        const subject = document.getElementById('inquirySubject').value;
+                        const message = document.getElementById('inquiryMessage').value.trim();
+
+                        const mailSubject = encodeURIComponent(`[Web CIS] ${subject} - ${name}`);
+                        const mailBody = encodeURIComponent(
+                            `Nombre / Institución: ${name}\n` +
+                            `Correo de contacto: ${email}\n` +
+                            `Asunto: ${subject}\n\n` +
+                            `Mensaje:\n${message}`
+                        );
+
+                        formAlert.classList.add('show');
+                        window.location.href = `mailto:cis@terra.com.pe?subject=${mailSubject}&body=${mailBody}`;
+                    } catch (err) {
+                        console.error('Error al preparar el correo:', err);
+                        formAlert.classList.add('show');
+                    }
+                });
+            }
+
+            // 3. Cerrar modal con tecla Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+        });
+
+        // Funciones globales del Lightbox
+        function openLightbox(imagePath, captionText) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImg');
+            const caption = document.getElementById('lightboxCaption');
+
+            if (modal && img && caption) {
+                img.src = imagePath;
+                caption.textContent = captionText;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            if (modal && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+    </script>
+</body>
+</html>
